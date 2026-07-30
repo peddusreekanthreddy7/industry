@@ -1,0 +1,27 @@
+project: reference_synthetic
+seed: 42
+data:
+  path: datasets/synthetic/rotating_equipment.csv
+  format: csv
+  timestamp_column: timestamp
+  asset_id_column: asset_id
+  columns:
+    vibration: {source: vibration_g, unit: g}
+    temperature: {source: temperature_c, unit: degC}
+    current: {source: current_a, unit: A}
+    speed: {source: speed_rpm, unit: rpm}
+    load: {source: load_pct, unit: percent}
+  label_column: state
+quality:
+  max_missing_fraction: 0.10
+  max_duplicate_fraction: 0.01
+  minimum_rows_per_asset: 100
+features:
+  window_size: 64
+  step_size: 32
+model:
+  contamination: 0.05
+  train_fraction: 0.60
+  calibration_fraction: 0.20
+reporting:
+  bootstrap_samples: 100

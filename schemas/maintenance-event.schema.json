@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Maintenance event",
+  "required": [
+    "asset_id",
+    "timestamp",
+    "event_type"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "reset_health_baseline": {
+      "type": "boolean"
+    }
+  }
+}

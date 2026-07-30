@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: Industrial Predictive Maintenance Twin
+message: Please cite this software and the method references documented in docs/scientific-methods.md.
+type: software
+version: 0.1.0
+date-released: 2026-07-30
+license: MIT
+repository-code: https://github.com/vicena-ai/industrial-predictive-maintenance-twin
+url: https://vicena.ai
+authors:
+  - family-names: Contributors
+    given-names: Vicena Research Twin

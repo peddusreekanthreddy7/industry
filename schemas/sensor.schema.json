@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Sensor",
+  "required": [
+    "sensor_id",
+    "quantity",
+    "unit",
+    "sampling_interval_s"
+  ],
+  "properties": {
+    "sensor_id": {
+      "type": "string"
+    },
+    "quantity": {
+      "enum": [
+        "vibration",
+        "temperature",
+        "current",
+        "speed",
+        "load"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sampling_interval_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "location": {
+      "type": "string"
+    },
+    "axis": {
+      "type": "string"
+    },
+    "calibration_revision": {
+      "type": "string"
+    }
+  }
+}

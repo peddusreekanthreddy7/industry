@@ -1,0 +1,1 @@
+Open-source calibratable R&D digital twin for rotating equipment condition monitoring, anomaly detection, degradation trending, uncertainty, and qualified prognosis examples.

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Operating condition",
+  "required": [
+    "asset_id",
+    "timestamp",
+    "speed_rpm",
+    "load_pct"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "speed_rpm": {
+      "type": "number",
+      "minimum": 0
+    },
+    "load_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 150
+    },
+    "ambient_temperature_c": {
+      "type": "number"
+    }
+  }
+}

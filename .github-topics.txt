@@ -1,0 +1,1 @@
+predictive-maintenance,digital-twin,rotating-equipment,condition-monitoring,vibration-analysis,time-series,anomaly-detection,prognostics,scientific-computing,open-source,vicena

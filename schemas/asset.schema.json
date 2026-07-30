@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Asset",
+  "required": [
+    "asset_id",
+    "asset_type"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string"
+    },
+    "asset_type": {
+      "enum": [
+        "bearing",
+        "motor",
+        "fan",
+        "pump",
+        "gearbox",
+        "other"
+      ]
+    },
+    "manufacturer": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "rated_speed_rpm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "commissioned_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
