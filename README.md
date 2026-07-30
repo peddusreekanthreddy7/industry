@@ -5,7 +5,7 @@
 
 # Industrial Predictive Maintenance Twin
 
-A vendor-neutral, calibratable R&D digital twin reference for bearings, motors, fans, pumps, gearboxes, and other rotating industrial equipment. It runs immediately on deterministic synthetic vibration, temperature, current, speed, and load time series, while providing explicit CSV and Parquet mapping for measured datasets.
+A vendor-neutral predictive-maintenance analytics baseline coupled to a compute-backed electrical simulation reference for motors and electrically driven rotating equipment. It runs immediately on deterministic synthetic vibration, temperature, current, speed, and load time series, while providing explicit CSV and Parquet mapping for measured datasets.
 
 [Installation](#installation) | [60-second example](#60-second-example) | [Upload data](#upload-your-own-data) | [Notebooks](#notebooks) | [Scientific status](#scientific-status) | [Citation](#citation) | [AI agent](#use-this-repository-with-an-ai-agent) | [License](#license)
 
@@ -13,6 +13,7 @@ A vendor-neutral, calibratable R&D digital twin reference for bearings, motors, 
 
 ## What release 0.1.0 provides
 
+- Three executed Vicena Compute ngspice motor electrical-signature cases: nominal, increased phase resistance, and higher electrical load.
 - Deterministic multi-asset synthetic time series with configurable degradation.
 - CSV and Parquet ingestion with explicit column and unit mapping.
 - Missingness, duplicate timestamp, chronology, and per-asset coverage checks.
@@ -25,7 +26,7 @@ A vendor-neutral, calibratable R&D digital twin reference for bearings, motors, 
 
 ## Scientific status
 
-This is a **Validation Level 0 executable reference**. All bundled data and reported performance values are synthetic. It has not been calibrated or validated for a real machine fleet.
+This is a **Validation Level 0 compute-backed electrical reference plus analytics baseline**. All bundled data and reported performance values are synthetic. It has not been calibrated or validated for a real machine fleet.
 
 - **Anomaly detection:** implemented. It identifies deviation from a learned reference envelope.
 - **Diagnosis:** not implemented. An anomaly score does not identify a root cause.
@@ -107,6 +108,10 @@ The optimization notebook explores a detection threshold tradeoff only. It does 
 ## Extension contract
 
 Add stable data mappings under `configs/`, project metadata under `projects/`, vendor-specific work under `case_studies/`, reusable models under `src/`, and tests for all scientific changes. Fit preprocessing and models on training data only. Evaluate later time periods and unseen assets separately. Record assumptions, uncertainty, operating range, and validation level.
+
+## Compute-backed motor electrical cases
+
+Managed ngspice 45.2 simulations produced a nominal mean phase current of about 24.665 A. Increasing phase-A resistance from 2 to 3 ohm raised current imbalance from 0.000057 to 0.05598. The higher-load effective impedance case increased mean current to about 30.831 A, approximately 25%. Both modeled changes triggered the downstream electrical analytics gate. See `workflows/ngspice/README.md` and `results/reference-runs/vicena-compute/`. These are generic RL electrical signatures, not bearing-fault physics or validated motor diagnosis.
 
 ## Executed simulation evidence
 

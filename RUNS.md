@@ -31,3 +31,15 @@ Compact evidence is under `results/reference-runs/`. The authoritative machine-r
 ## Limitations
 
 Anomaly detection is not diagnosis. The health indicator is a synthetic composite. The RUL example is linear extrapolation for method demonstration only. Maintenance decisions require measured run-to-event data, costs, safety constraints, inspections, and human review.
+
+## Vicena Compute ngspice physical cases
+
+Three managed ngspice 45.2 jobs completed using workflow `vicena-compute.ngspice-simulate`.
+
+- Nominal job `lcba705646571d570d3a9eea8b515e4bf9`: phase RMS currents 24.6632, 24.6665, and 24.6646 A; imbalance 0.0000573.
+- Phase-A resistance fault job `lc2ef280ccfef71646e1a5bedde6d0831c`: phase-A RMS current fell to 23.357 A and imbalance rose to 0.05598. The analytics alert fired on imbalance.
+- Higher electrical load job `lc29f97b37c3cb7a99fd724fa75059b358`: mean current rose from about 24.665 A to 30.831 A, approximately 25%, and the analytics alert fired on current shift.
+
+Durable gateway results are under `/results/vicena-compute/<job-id>` and the compact receipt is committed under `results/reference-runs/vicena-compute/`. Rerunning unchanged inputs reuses stable idempotency keys rather than creating duplicates.
+
+The circuit is a generic three-phase RL winding equivalent. It supports electrically driven equipment signature research but does not establish bearing-fault physics, motor torque dynamics, magnetic saturation, inverter behavior, or production fault diagnosis.

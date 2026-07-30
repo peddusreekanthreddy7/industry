@@ -1,0 +1,4 @@
+case,mean_phase_current_A,current_change_fraction,current_imbalance,analytics_alert,interpretation
+nominal,24.66476666666667,0.0,5.72721e-05,False,within nominal electrical envelope
+phase_a_resistance_fault,24.229366666666664,-0.017652711087205564,0.0559811,True,electrical anomaly candidate
+higher_electrical_load,30.830933333333334,0.24999898640841245,5.72721e-05,True,electrical anomaly candidate

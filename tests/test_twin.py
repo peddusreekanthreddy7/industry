@@ -27,3 +27,10 @@ def test_deterministic_generation():
 
 def test_output_contract():
  f=split_by_asset_time(extract(mapped(),64,32)); _,s,_=fit_score(f); required={'anomaly_score','anomaly_flag','physical_health_index','statistical_health_index','health_index','split','vibration_rms_regime_residual'}; assert required <= set(s.columns); assert s.health_index.between(0,1).all()
+
+def test_compute_physical_case_contract():
+    r=json.loads(Path('results/reference-runs/vicena-compute/receipt.json').read_text())
+    assert r['provider']=='ngspice' and len(r['cases'])==3
+    nominal,fault,load=r['cases']
+    assert fault['current_imbalance'] > 0.02
+    assert load['ia_rms_A'] > 1.2*nominal['ia_rms_A']
