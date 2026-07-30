@@ -5,7 +5,7 @@ type: software
 version: 0.1.0
 date-released: 2026-07-30
 license: MIT
-repository-code: https://github.com/vicena-ai/industrial-predictive-maintenance-twin
+repository-code: https://github.com/vicena-labs/industrial-predictive-maintenance-twin
 url: https://vicena.ai
 authors:
   - family-names: Contributors

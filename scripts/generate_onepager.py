@@ -1,17 +1,34 @@
 from pathlib import Path
-import json, pandas as pd, matplotlib.pyplot as plt
-from matplotlib.backends.backend_pdf import PdfPages
-from industrial_maintenance_twin.pipeline import run
-out=Path('outputs/onepager'); out.mkdir(parents=True,exist_ok=True); m=run('configs/reference.yaml',out); s=pd.read_csv(out/'scored_windows.csv')
-fig=plt.figure(figsize=(11.69,8.27),facecolor='#f4f7fb'); gs=fig.add_gridspec(4,4,height_ratios=[.7,1.1,2.2,.8],hspace=.55,wspace=.35)
-ax=fig.add_subplot(gs[0,:]); ax.set_facecolor('#122033'); ax.axis('off'); ax.text(.02,.62,'INDUSTRIAL PREDICTIVE MAINTENANCE TWIN',color='white',fontsize=20,weight='bold'); ax.text(.02,.18,'Vendor-neutral, calibratable rotating-equipment R&D reference | Open source MIT | vicena.ai',color='#b9d6ff',fontsize=10)
-cards=['Signal quality\nCSV and Parquet mappings','Regime normalization\nSpeed and load residuals','Anomaly and health\nPhysical plus statistical','Qualified prognosis\nSynthetic RUL example only']
-for i,t in enumerate(cards):
- a=fig.add_subplot(gs[1,i]); a.set_facecolor('white'); a.set_xticks([]); a.set_yticks([]); [sp.set_color('#d5deea') for sp in a.spines.values()]; a.text(.06,.58,t.split('\n')[0],weight='bold',fontsize=10); a.text(.06,.28,t.split('\n')[1],fontsize=8,color='#40536b')
-a=fig.add_subplot(gs[2,:2]);
-for asset,g in s.groupby('asset_id'): a.plot(pd.to_datetime(g.window_end),g.health_index,label=asset,linewidth=1)
-a.set_title('Synthetic health indicators'); a.set_ylabel('Health index'); a.tick_params(axis='x',rotation=25,labelsize=7); a.legend(ncol=2,fontsize=6)
-b=fig.add_subplot(gs[2,2:]); colors=s.split.map({'train':'#4c78a8','calibration':'#f2cf5b','validation_time':'#f58518','test_asset':'#e45756'}); b.scatter(s.anomaly_score,s.health_index,c=colors,s=15,alpha=.75); b.set_title('Anomaly score versus health'); b.set_xlabel('Anomaly score'); b.set_ylabel('Health index')
-c=fig.add_subplot(gs[3,:]); c.set_facecolor('#122033'); c.axis('off'); txt=f"VERIFIED SYNTHETIC EXAMPLE   {m['n_assets']} assets   {m['n_rows']} rows   {m['n_windows']} windows   false alarm {m['false_alarm_rate']:.3f}   missed detection {m['missed_detection_rate']:.3f}   Validation Level 0"; c.text(.02,.62,txt,color='white',fontsize=9,weight='bold'); c.text(.02,.18,'Workflow: map data  >  validate quality  >  split assets and time  >  calibrate and score  >  report uncertainty and limits',color='#b9d6ff',fontsize=8)
-fig.suptitle('Reference model for research workflows, not a universal failure predictor',y=.985,fontsize=11)
-Path('assets').mkdir(exist_ok=True); fig.savefig('assets/industrial-predictive-maintenance-twin-onepager.png',dpi=180,bbox_inches='tight'); fig.savefig('Industrial_Predictive_Maintenance_Twin_OnePager.pdf',bbox_inches='tight'); print(json.dumps(m,indent=2)); plt.close(fig)
+import json, pandas as pd, matplotlib.pyplot as plt, numpy as np
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from PIL import Image
+ROOT=Path(__file__).resolve().parents[1]; A=ROOT/'assets'; R=ROOT/'results'/'reference-runs'
+m=json.loads((ROOT/'outputs/reference/metrics.json').read_text()); runs=json.loads((R/'reference_run_summary.json').read_text())
+s=pd.read_csv(ROOT/'outputs/reference/scored_windows.csv')
+GOLD='#F8C73A'; DARK='#10151C'; MID='#394452'; LIGHT='#F4F6F8'; BLUE='#3F7CAC'; GREEN='#2A9D8F'; RED='#E76F51'
+fig=plt.figure(figsize=(11.69,8.27),facecolor='white'); ax=fig.add_axes([0,0,1,1]); ax.axis('off'); ax.set_xlim(0,1); ax.set_ylim(0,1)
+ax.add_patch(FancyBboxPatch((0,.83),1,.17,boxstyle='square,pad=0',facecolor=DARK,edgecolor='none'))
+la=fig.add_axes([.035,.852,.09,.12]); la.imshow(Image.open(A/'vicena-logo.png')); la.axis('off')
+ax.text(.135,.935,'INDUSTRIAL PREDICTIVE MAINTENANCE TWIN',fontsize=20.5,fontweight='bold',color='white',va='center')
+ax.text(.137,.885,'Vendor-neutral rotating-equipment condition monitoring, calibration, and validation reference',fontsize=10.2,color='#D9E0E8')
+ax.text(.965,.93,'OPEN SOURCE',fontsize=9,fontweight='bold',ha='right',color=GOLD); ax.text(.965,.887,'MIT  •  Validation Level 0',fontsize=8.5,ha='right',color='white')
+ax.text(.04,.785,'Turn multi-sensor time series into an inspectable condition-monitoring R&D workflow.',fontsize=15,fontweight='bold',color=DARK)
+ax.text(.04,.748,'Map data, validate signal quality, normalize operating regimes, detect anomalies, trend degradation, and report uncertainty.',fontsize=9.6,color=MID)
+cards=[('DATA READY','CSV • Parquet • schemas\nExplicit columns + units'),('SIGNAL FEATURES','RMS • spread • trends\nVibration + thermal + current'),('LEAKAGE CONTROL','Held-out assets + time\nTraining-only normalization'),('QUALIFIED OUTPUTS','Anomaly + health + RUL\nDistinct scientific boundaries')]
+for (title,body),x in zip(cards,[.04,.275,.51,.745]):
+ ax.add_patch(FancyBboxPatch((x,.615),.215,.105,boxstyle='round,pad=.009,rounding_size=.012',facecolor=LIGHT,edgecolor='#DCE2E8')); ax.add_patch(FancyBboxPatch((x,.700),.215,.020,boxstyle='round,pad=.001,rounding_size=.010',facecolor=GOLD,edgecolor='none')); ax.text(x+.012,.674,title,fontsize=8.7,fontweight='bold',color=DARK); ax.text(x+.012,.635,body,fontsize=8.1,color=MID,linespacing=1.35)
+a=fig.add_axes([.055,.305,.30,.255]);
+for asset,g in s.groupby('asset_id'): a.plot(pd.to_datetime(g.window_end),g.health_index,lw=1,label=asset)
+a.set_title('Synthetic multi-asset health indicators',loc='left',fontsize=10,fontweight='bold'); a.set_ylabel('Health index'); a.tick_params(axis='x',rotation=22,labelsize=6); a.tick_params(axis='y',labelsize=7); a.legend(ncol=2,fontsize=5.8,frameon=False); a.grid(alpha=.2)
+b=fig.add_axes([.405,.305,.30,.255]); names=['Baseline','1.65x degradation']; vals=[runs['baseline']['late_mean_health_index'],runs['parameter_variation']['late_mean_health_index']]; b.bar(names,vals,color=[BLUE,RED],width=.55); b.set_ylim(.46,.51); b.set_ylabel('Late mean health index'); b.set_title('Parameter-response simulation',loc='left',fontsize=10,fontweight='bold'); b.tick_params(labelsize=7); b.grid(axis='y',alpha=.2); [b.text(i,v+.001,f'{v:.4f}',ha='center',fontsize=7) for i,v in enumerate(vals)]
+ax.add_patch(FancyBboxPatch((.755,.305),.205,.255,boxstyle='round,pad=.012,rounding_size=.012',facecolor=DARK,edgecolor='none'))
+metrics=[(f"{m['n_rows']:,} rows",'Deterministic synthetic baseline'),(f"{m['n_windows']} windows",'Held-out asset and time evaluation'),(f"{m['false_alarm_rate']:.3f} false alarm",'Synthetic held-out point estimate'),(f"{m['missed_detection_rate']:.3f} missed",'Synthetic held-out point estimate'),('RMS check passed',f"relative error {runs['validation']['relative_error']:.1e}")]
+y=.525
+for value,label in metrics: ax.text(.775,y,value,fontsize=11.2,fontweight='bold',color=GOLD); ax.text(.775,y-.025,label,fontsize=6.9,color='white'); y-=.048
+ax.text(.04,.245,'FIVE-STEP RESEARCH WORKFLOW',fontsize=10,fontweight='bold',color=DARK)
+steps=[('MAP','signals + units'),('VALIDATE','quality + gates'),('CALIBRATE','regime baseline'),('EVALUATE','assets + future time'),('REPORT','uncertainty + limits')]; centers=np.linspace(.105,.895,5)
+for i,((t,u),cx) in enumerate(zip(steps,centers)):
+ ax.add_patch(FancyBboxPatch((cx-.075,.135),.15,.075,boxstyle='round,pad=.007,rounding_size=.012',facecolor=LIGHT,edgecolor='#D7DDE3')); ax.text(cx,.18,t,ha='center',fontsize=8.2,fontweight='bold'); ax.text(cx,.151,u,ha='center',fontsize=7,color=MID)
+ if i<4: ax.add_patch(FancyArrowPatch((cx+.078,.172),(centers[i+1]-.078,.172),arrowstyle='-|>',mutation_scale=11,color=GOLD,lw=1.8))
+ax.add_patch(FancyBboxPatch((0,0),1,.075,boxstyle='square,pad=0',facecolor=LIGHT,edgecolor='none')); ax.text(.04,.042,'github.com/vicena-labs/industrial-predictive-maintenance-twin',fontsize=9.2,fontweight='bold',va='center'); ax.text(.96,.042,'vicena.ai  •  Synthetic reference, validate measured fleets before decisions',fontsize=8.2,color=MID,ha='right',va='center')
+pdf=ROOT/'Industrial_Predictive_Maintenance_Twin_OnePager.pdf'; png=A/'industrial-predictive-maintenance-twin-onepager.png'; fig.savefig(pdf,bbox_inches='tight',pad_inches=0); fig.savefig(png,dpi=160,bbox_inches='tight',pad_inches=0); (ROOT/'docs'/'assets').mkdir(parents=True,exist_ok=True); (ROOT/'docs'/'assets'/'industrial-predictive-maintenance-twin-onepager.png').write_bytes(png.read_bytes()); print({'pdf':str(pdf),'png':str(png),'metrics':m,'reference_response':runs['response']}); plt.close(fig)

@@ -1,0 +1,51 @@
+{
+  "project": "industrial-predictive-maintenance-twin",
+  "validation_level": 0,
+  "seed": 42,
+  "python": "3.12.10",
+  "numpy": "2.5.1",
+  "pandas": "2.3.3",
+  "runtime_seconds": 2.0493939826264977,
+  "baseline": {
+    "case": "baseline",
+    "rows": 4608,
+    "assets": 6,
+    "windows": 138,
+    "late_mean_health_index": 0.4913033121013883,
+    "late_mean_anomaly_score": -0.011672944509593207,
+    "degraded_fraction": 0.087890625
+  },
+  "parameter_variation": {
+    "case": "accelerated_degradation",
+    "rows": 4608,
+    "assets": 6,
+    "windows": 138,
+    "late_mean_health_index": 0.4853953174556112,
+    "late_mean_anomaly_score": -0.0011127686499186236,
+    "degraded_fraction": 0.11588541666666667
+  },
+  "response": {
+    "late_health_change": -0.0059079946457770705,
+    "late_anomaly_change": 0.010560175859674583
+  },
+  "validation": {
+    "case": "sine_rms_analytical",
+    "measured_rms": 0.7071067811865476,
+    "expected_rms": 0.7071067811865475,
+    "relative_error": 1.5700924586837752e-16,
+    "acceptance_relative_error_max": 1e-12,
+    "passed": true
+  },
+  "invalid_input": {
+    "case": "missing_required_vibration",
+    "command": "python scripts/validate_dataset.py configs/invalid_missing_vibration.yaml",
+    "exit_code": 1,
+    "passed_gate": true,
+    "stderr_tail": "                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/sessions/470_open-source-industrial-predictive-twin/industrial-predictive-maintenance-twin/src/industrial_maintenance_twin/io.py\", line 15, in load_mapped\n    if missing: raise ValueError(f\"Missing mapped source columns: {sorted(missing)}\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Missing mapped source columns: ['vibration_g']",
+    "stdout_tail": ""
+  },
+  "remote_compute": {
+    "status": "not_applicable",
+    "reason": "The reference workflow is lightweight time-series analysis with no registered domain solver requirement. Local reproducible evidence is scientifically appropriate."
+  }
+}

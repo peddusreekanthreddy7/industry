@@ -1,4 +1,4 @@
-<p align="center"><a href="https://vicena.ai"><img src="assets/vicena-logo.svg" alt="Vicena" width="180"></a></p>
+<p align="center"><a href="https://vicena.ai"><img src="assets/vicena-logo.png" alt="Vicena" width="180"></a></p>
 <p align="center"><strong>Built with Vicena</strong><br>Vicena is a scientific research workspace that combines AI-assisted research, durable project files, Jupyter notebooks, reproducible computation, literature tools, and protected remote scientific compute in one environment.</p>
 
 ---
@@ -39,7 +39,7 @@ Do not use the example as a universal failure predictor or maintenance interval.
 Supported on standard Linux, macOS, and Windows Python environments with Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/vicena-ai/industrial-predictive-maintenance-twin.git
+git clone https://github.com/vicena-labs/industrial-predictive-maintenance-twin.git
 cd industrial-predictive-maintenance-twin
 python -m pip install -e .
 ```
@@ -52,7 +52,7 @@ python scripts/validate_dataset.py configs/reference.yaml
 python scripts/analyze_dataset.py configs/reference.yaml --output outputs/reference
 ```
 
-Expected: 4,608 rows from six synthetic assets, 138 feature windows, JSON quality and metric reports, scored windows, and a qualified RUL example.
+Completed reference result: 4,608 rows from six synthetic assets and 138 feature windows. The held-out synthetic false-alarm rate was 0.0784 and missed-detection rate was 0.2667. See `RUNS.md` for bootstrap intervals, the parameter-response run, analytical RMS validation, and the intentional invalid-input case.
 
 ## 10-minute quickstart
 
@@ -108,6 +108,10 @@ The optimization notebook explores a detection threshold tradeoff only. It does 
 
 Add stable data mappings under `configs/`, project metadata under `projects/`, vendor-specific work under `case_studies/`, reusable models under `src/`, and tests for all scientific changes. Fit preprocessing and models on training data only. Evaluate later time periods and unseen assets separately. Record assumptions, uncertainty, operating range, and validation level.
 
+## Executed simulation evidence
+
+See [RUNS.md](RUNS.md) and `results/reference-runs/reference_run_summary.json`. The 1.65x degradation case reduced late mean health from 0.491303 to 0.485395. The analytical RMS check passed with relative error 1.57e-16. These are synthetic method checks, not field accuracy claims.
+
 ## Documentation
 
 See [Getting started](docs/getting-started.md), [scientific methods](docs/scientific-methods.md), [API entry points](docs/api/README.md), [agent playbook](AGENT_PLAYBOOK.md), and [release checklist](RELEASE.md).
@@ -133,15 +137,15 @@ MIT. Bundled data are synthetic. User-uploaded and third-party datasets retain t
 Short prompt:
 
 ```text
-Clone https://github.com/vicena-ai/industrial-predictive-maintenance-twin.git. Read AGENTS.md, AGENT_PLAYBOOK.md, and the repository skill under .agents/skills/. Run the documented smoke test and baseline example without changing the model. Summarize what is implemented, what is synthetic, what has been validated, and what data are required to adapt the twin. Then ask me for the dataset or engineering objective before making scientific changes.
+Clone https://github.com/vicena-labs/industrial-predictive-maintenance-twin.git. Read AGENTS.md, AGENT_PLAYBOOK.md, and the repository skill under .agents/skills/. Run the documented smoke test and baseline example without changing the model. Summarize what is implemented, what is synthetic, what has been validated, and what data are required to adapt the twin. Then ask me for the dataset or engineering objective before making scientific changes.
 ```
 
 Detailed adaptation prompt:
 
 ```text
-Clone https://github.com/vicena-ai/industrial-predictive-maintenance-twin.git and treat it as an existing scientific software project. Read AGENTS.md, AGENT_PLAYBOOK.md, the repository skill, the data contract, scientific methods, and validation guidance. Verify the environment, run the tests, and reproduce the baseline output first. Validate my uploaded data against the documented schemas without guessing missing units, labels, component properties, sensor placement, acquisition settings, maintenance history, or experimental conditions. Create a new project or case study rather than overwriting the reference example. Calibrate only on the declared training and calibration splits, evaluate later time periods and held-out assets, report uncertainty, false alarms, missed detections, OOD conditions, and limitations, and preserve reproducibility. Keep anomaly detection, diagnosis, prognosis, and maintenance decision support separate. Do not call the result a production digital twin unless the repository validation criteria are satisfied.
+Clone https://github.com/vicena-labs/industrial-predictive-maintenance-twin.git and treat it as an existing scientific software project. Read AGENTS.md, AGENT_PLAYBOOK.md, the repository skill, the data contract, scientific methods, and validation guidance. Verify the environment, run the tests, and reproduce the baseline output first. Validate my uploaded data against the documented schemas without guessing missing units, labels, component properties, sensor placement, acquisition settings, maintenance history, or experimental conditions. Create a new project or case study rather than overwriting the reference example. Calibrate only on the declared training and calibration splits, evaluate later time periods and held-out assets, report uncertainty, false alarms, missed detections, OOD conditions, and limitations, and preserve reproducibility. Keep anomaly detection, diagnosis, prognosis, and maintenance decision support separate. Do not call the result a production digital twin unless the repository validation criteria are satisfied.
 ```
 
 ## Using this repository with Vicena
 
-Open [Vicena.ai](https://vicena.ai), paste `https://github.com/vicena-ai/industrial-predictive-maintenance-twin.git`, and ask Vicena to clone it, read `AGENTS.md`, read the repository skill, run tests, and summarize the scientific validation boundary before adapting the project.
+Open [Vicena.ai](https://vicena.ai), paste `https://github.com/vicena-labs/industrial-predictive-maintenance-twin.git`, and ask Vicena to clone it, read `AGENTS.md`, read the repository skill, run tests, and summarize the scientific validation boundary before adapting the project.
