@@ -8,3 +8,7 @@ outputs/*
 *.egg-info/
 dist/
 build/
+
+*.zip
+!outputs/figures/
+!outputs/figures/*.png

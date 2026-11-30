@@ -2,17 +2,17 @@
   "project": "industrial-predictive-maintenance-twin",
   "validation_level": 0,
   "seed": 42,
-  "python": "3.12.10",
-  "numpy": "2.5.1",
-  "pandas": "2.3.3",
-  "runtime_seconds": 2.0493939826264977,
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "runtime_seconds": 2.195817100116983,
   "baseline": {
     "case": "baseline",
     "rows": 4608,
     "assets": 6,
     "windows": 138,
-    "late_mean_health_index": 0.4913033121013883,
-    "late_mean_anomaly_score": -0.011672944509593207,
+    "late_mean_health_index": 0.49130331210138795,
+    "late_mean_anomaly_score": -0.011672944509593195,
     "degraded_fraction": 0.087890625
   },
   "parameter_variation": {
@@ -20,12 +20,12 @@
     "rows": 4608,
     "assets": 6,
     "windows": 138,
-    "late_mean_health_index": 0.4853953174556112,
-    "late_mean_anomaly_score": -0.0011127686499186236,
+    "late_mean_health_index": 0.4853953174556108,
+    "late_mean_anomaly_score": -0.0011127686499186112,
     "degraded_fraction": 0.11588541666666667
   },
   "response": {
-    "late_health_change": -0.0059079946457770705,
+    "late_health_change": -0.005907994645777126,
     "late_anomaly_change": 0.010560175859674583
   },
   "validation": {
@@ -41,7 +41,7 @@
     "command": "python scripts/validate_dataset.py configs/invalid_missing_vibration.yaml",
     "exit_code": 1,
     "passed_gate": true,
-    "stderr_tail": "                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/sessions/470_open-source-industrial-predictive-twin/industrial-predictive-maintenance-twin/src/industrial_maintenance_twin/io.py\", line 15, in load_mapped\n    if missing: raise ValueError(f\"Missing mapped source columns: {sorted(missing)}\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Missing mapped source columns: ['vibration_g']",
+    "stderr_tail": "rent.parent),c),indent=2,default=str))\n                                                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\P SREEKANTH REDDY\\OneDrive\\\u6587\u4ef6\\Desktop\\industry\\src\\industrial_maintenance_twin\\io.py\", line 15, in load_mapped\n    if missing: raise ValueError(f\"Missing mapped source columns: {sorted(missing)}\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Missing mapped source columns: ['vibration_g']",
     "stdout_tail": ""
   },
   "remote_compute": {
